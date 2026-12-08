@@ -1,83 +1,92 @@
-# ECommerce
-# E-Commerce Backend API
+# 🛒 E-Commerce Backend API
 
-A scalable E-Commerce Backend REST API built with **ASP.NET Core 10**, **Entity Framework Core 10**, and **SQL Server**.
+A complete E-Commerce Backend REST API built with **C#, ASP.NET Core 10, Entity Framework Core 10, and SQL Server**.
 
-The project aims to provide a structured backend system for managing an online store, including product catalog management, inventory control, shopping carts, temporary stock reservations, order processing, and customer authentication.
+This project demonstrates the development of a real-world e-commerce backend system, focusing on business logic, database design, inventory management, secure authentication, order processing, and data consistency.
 
-The main focus is on implementing real-world business rules, maintaining data consistency, handling concurrent operations, and applying clean separation of responsibilities through a three-tier architecture.
-
----
-
-## Project Goals
-
-- Build a complete E-Commerce backend system.
-- Apply a structured three-tier architecture.
-- Implement secure authentication and role-based authorization.
-- Design a relational database using Entity Framework Core.
-- Handle inventory and stock reservations safely.
-- Prevent overselling during concurrent checkout operations.
-- Apply business rules within the Business Logic Layer.
-- Implement automated testing.
-- Prepare the application for production deployment.
+The system is designed to handle important e-commerce challenges such as concurrent purchase attempts, temporary stock reservations, and preserving historical order information.
 
 ---
 
-## Technology Stack
+## 📌 Project Overview
 
-| Technology               | Purpose                      |
-| ------------------------ | ---------------------------- |
-| C#                       | Programming Language         |
-| .NET 10                  | Application Framework        |
-| ASP.NET Core Web API     | REST API Development         |
-| Entity Framework Core 10 | ORM                          |
-| SQL Server               | Relational Database          |
-| ASP.NET Core Identity    | User Management              |
-| JWT                      | Authentication               |
-| AutoMapper               | Object Mapping               |
-| FluentValidation         | Request Validation           |
-| Serilog                  | Logging                      |
-| Swagger / OpenAPI        | API Documentation            |
-| xUnit                    | Unit and Integration Testing |
-| Moq                      | Mocking Dependencies         |
+The E-Commerce API provides backend functionality for an online store where customers can browse products, manage shopping carts, reserve available stock, and place orders.
+
+Administrators can manage the product catalog, categories, inventory, customers, and orders.
+
+The project follows a **Three-Tier Architecture** to separate presentation, business logic, and data access responsibilities.
 
 ---
 
-## Architecture
+## 🛠️ Technologies & Tools
 
-The project follows a **Three-Tier Architecture**:
+| Technology | Purpose |
+|---|---|
+| C# | Programming Language |
+| .NET 10 | Application Framework |
+| ASP.NET Core Web API | RESTful API Development |
+| Entity Framework Core 10 | Object-Relational Mapping |
+| SQL Server | Relational Database |
+| ASP.NET Core Identity | Authentication & User Management |
+| JWT | Token-Based Authentication |
+| AutoMapper | Object Mapping |
+| FluentValidation | Request Validation |
+| Serilog | Application Logging |
+| Swagger / OpenAPI | API Documentation |
+| xUnit | Automated Testing |
+| Moq | Dependency Mocking |
+
+---
+
+## 🏗️ Architecture
+
+The application follows a **Three-Tier Architecture** with clear separation of concerns.
 
 ```text
 ECommerce
 │
 ├── ECommerce.PL
 │   └── Presentation Layer
+│       ├── Controllers
+│       ├── Middleware
+│       ├── Extensions
+│       └── Configuration
 │
 ├── ECommerce.BLL
 │   └── Business Logic Layer
+│       ├── DTOs
+│       ├── Services
+│       ├── Validators
+│       ├── Mapping
+│       └── Exceptions
 │
 ├── ECommerce.DAL
 │   └── Data Access Layer
+│       ├── Entities
+│       ├── Configurations
+│       ├── Repositories
+│       ├── Data
+│       ├── Identity
+│       └── Migrations
 │
 └── ECommerce.Tests
-    └── Automated Tests
+    └── Automated Testing
 ```
 
 ### 1. Presentation Layer (PL)
 
 Responsible for:
-
-- API Controllers and HTTP endpoints.
-- Authentication and Authorization.
-- Request handling and response formatting.
+- REST API endpoints and controllers.
+- HTTP request and response handling.
+- Authentication and authorization.
 - Middleware and exception handling.
 - API documentation.
 
 ### 2. Business Logic Layer (BLL)
 
 Responsible for:
-
-- Business rules and workflows.
+- Application business rules.
+- Business workflows.
 - Application services.
 - DTOs and validation.
 - Object mapping.
@@ -86,156 +95,195 @@ Responsible for:
 ### 3. Data Access Layer (DAL)
 
 Responsible for:
-
 - Entity Framework Core.
 - Database entities and configurations.
+- Repository implementations.
 - Database relationships and constraints.
-- Repositories.
-- Database migrations.
 - Identity persistence.
+- Database migrations.
 
-### 4. Tests
+### 4. Testing Layer
 
 Responsible for:
-
 - Unit testing.
 - Integration testing.
 - Business rule verification.
-- Database and concurrency testing.
+- Testing critical application workflows.
 
 ---
 
-## Core Features
+## ✨ Core Features
 
-The system is designed to support the following features:
-
-### Authentication & Authorization
+### 🔐 Authentication & Authorization
 
 - Customer registration and login.
 - JWT-based authentication.
+- ASP.NET Core Identity integration.
 - Role-based authorization.
 - Admin and Customer roles.
 - User profile management.
 
-### Category Management
+### 📂 Category Management
 
-- Hierarchical categories.
+- Create and update categories.
+- Hierarchical category structure.
 - Parent and child categories.
 - Category activation and deactivation.
 
-### Product Catalog
+### 📦 Product Catalog
 
 - Product management.
-- Product images.
+- Product images management.
 - Product options such as Color and Size.
 - Product variants.
 - Unique SKU management.
 - Product activation and deactivation.
 
-### Inventory Management
+### 📊 Inventory Management
 
-- Stock tracking.
+- Inventory tracking per product variant.
 - Stock-in operations.
 - Inventory adjustments.
-- Inventory transaction history.
 - Available and reserved quantity tracking.
+- Inventory transaction history.
+- Protection against invalid stock operations.
 
-### Shopping Cart
+### 🛍️ Shopping Cart
 
-- Add products to cart.
+- Add products to the shopping cart.
 - Update item quantities.
 - Remove cart items.
-- View current cart contents.
+- Retrieve cart contents.
+- Cart ownership validation.
 
-### Stock Reservation
+### ⏳ Stock Reservation System
 
-- Temporary stock reservation during checkout.
+- Temporary stock reservations during checkout.
 - Reservation expiration after 10 minutes.
 - Automatic release of expired reservations.
+- Reservation ownership validation.
 - Protection against overselling.
+- Concurrency-aware inventory operations.
 
-### Order Management
+### 🧾 Checkout & Order Management
 
+- Checkout workflow.
 - Order creation and confirmation.
 - Order item snapshots.
 - Shipping address snapshots.
 - Order status management.
 - Order cancellation.
-- Order history.
+- Order status history.
+- Customer order ownership.
 
-### Payment
+### 💵 Payment Management
 
-- Cash on Delivery (COD) in the initial version.
+- Cash on Delivery (COD).
 - Payment status tracking.
+- Payment status updates according to order processing.
 
-### Background Processing
+### ⚙️ Background Processing
 
-- Automatic expiration of temporary reservations.
-- Background inventory reservation cleanup.
+- Background reservation expiration processing.
+- Automatic release of expired stock reservations.
+- Safe handling of reservation lifecycle transitions.
 
-### Auditing & Logging
+### 📝 Auditing & Logging
 
-- Audit logs for important administrative operations.
+- Audit logging for important operations.
 - Application logging.
+- Centralized exception handling.
 - Error tracking and diagnostics.
 
 ---
 
-## Important Business Rules
+## 💡 Key Engineering Challenges
 
-The system is designed around several important business requirements:
+### 1. Preventing Overselling
 
-1. Adding an item to the shopping cart does not reserve its stock.
-2. Stock is reserved only when the customer starts checkout.
+One of the most important challenges in an e-commerce system occurs when multiple customers attempt to purchase the last available item simultaneously.
+
+The inventory reservation workflow is designed to maintain stock consistency and prevent the same available quantity from being allocated more than once.
+
+### 2. Temporary Stock Reservations
+
+Adding a product to the shopping cart does not reserve its stock.
+
+Stock is reserved only when the customer starts checkout.
+
+Each reservation has a limited lifetime of **10 minutes**. If it is not confirmed within that period, the reserved quantity is released.
+
+### 3. Historical Order Data
+
+Orders preserve snapshots of important purchase information, including:
+
+- Product name.
+- SKU.
+- Variant description.
+- Unit price.
+- Quantity.
+- Shipping address.
+
+This ensures that historical order information remains consistent even if product details, prices, or customer addresses change later.
+
+### 4. Separation of Business Logic
+
+Business rules are implemented in the Business Logic Layer rather than being placed inside API controllers.
+
+This improves maintainability, testability, and separation of responsibilities.
+
+---
+
+## 🗄️ Database Design
+
+The database uses SQL Server and Entity Framework Core.
+
+The main domain entities include:
+
+| Domain | Entities |
+|---|---|
+| Identity | AppUser |
+| Catalog | Category, Product, ProductImage |
+| Product Options | ProductOption, ProductOptionValue |
+| Variants | ProductVariant, VariantOptionValue |
+| Inventory | Inventory, InventoryTransaction |
+| Reservations | InventoryReservation, InventoryReservationItem |
+| Shopping Cart | Cart, CartItem |
+| Customer Addresses | Address |
+| Orders | Order, OrderItem, OrderAddress |
+| Order Tracking | OrderStatusHistory |
+| Auditing | AuditLog |
+
+The database design focuses on relational integrity, appropriate constraints, historical data preservation, and inventory consistency.
+
+---
+
+## 🔄 Important Business Rules
+
+1. Adding products to the cart does not reserve inventory.
+2. Stock is reserved only during checkout.
 3. Reservations expire after 10 minutes if not confirmed.
 4. Expired reservations release their reserved quantities.
-5. The system must prevent two customers from purchasing the same available stock.
-6. Product prices are revalidated during checkout.
+5. The system must prevent overselling.
+6. Product prices are validated again during checkout.
 7. Orders preserve product and price information at purchase time.
-8. Orders preserve the customer's shipping address at purchase time.
+8. Orders preserve the shipping address used during checkout.
 9. Customers can access only their own carts, addresses, and orders.
-10. Inventory transactions and order history must preserve historical records.
+10. Inventory transactions and order history preserve historical records.
+11. Customers cannot assign themselves administrative roles.
+12. Order status changes must follow valid business transitions.
 
 ---
 
-## Database Design
+## 🌐 API Structure
 
-The database is designed using SQL Server and Entity Framework Core.
-
-Main entities include:
-
-- AppUser
-- Category
-- Product
-- ProductImage
-- ProductOption
-- ProductOptionValue
-- ProductVariant
-- VariantOptionValue
-- Inventory
-- InventoryTransaction
-- InventoryReservation
-- InventoryReservationItem
-- Cart
-- CartItem
-- Address
-- Order
-- OrderItem
-- OrderAddress
-- OrderStatusHistory
-- AuditLog
-
----
-
-## API Structure
-
-All API endpoints follow the versioned base route:
+The API uses versioned endpoints with the following base route:
 
 ```text
 /api/v1/
 ```
 
-Example endpoint groups:
+Main endpoint groups:
 
 ```text
 /api/v1/auth
@@ -248,91 +296,100 @@ Example endpoint groups:
 /api/v1/admin
 ```
 
-API documentation is provided through Swagger / OpenAPI.
+API endpoints are documented using Swagger / OpenAPI.
 
 ---
 
-## Testing Strategy
+## 🧪 Testing
 
-The project includes a testing strategy covering:
+The project includes an automated testing structure using xUnit and Moq.
 
-- Business logic validation.
+Testing focuses on:
+
+- Business logic.
 - Authentication and authorization.
-- Product and category operations.
+- Product and category management.
 - Inventory consistency.
+- Stock reservation workflows.
 - Reservation expiration.
-- Checkout workflows.
-- Order state transitions.
+- Checkout operations.
+- Order status transitions.
 - Customer resource ownership.
-- Concurrent stock reservation scenarios.
-
-Integration tests will use a relational database environment to verify database-specific behavior and transaction handling.
+- Critical concurrency scenarios.
 
 ---
 
-## Project Status
+## 🚀 Getting Started
 
-**Status: In Development**
+### Prerequisites
 
-The project is being developed incrementally, following a documented implementation plan.
+Make sure the following tools are installed:
 
-Planned development phases:
+- .NET 10 SDK
+- SQL Server
+- Visual Studio 2022 or a compatible IDE
+- Entity Framework Core tools
 
-- [x] Initial architecture and technology selection
-- [x] Database design and domain modeling
-- [x] DAL design
-- [x] BLL design
-- [x] PL and API contract design
-- [x] Project foundation implementation
-- [x] Identity & Authentication
-- [x] Category Management
-- [x] Product Catalog
-- [x] Inventory Management
-- [x] Shopping Cart
-- [x] Stock Reservation
-- [x] Checkout & Order Creation
-- [x] Order Management
-- [x] Background Services
-- [x] Audit Logging
-- [x] Automated Testing
-- [x] Security Review
-- [ ] Performance Optimization
-- [ ] Deployment
+### 1. Clone the Repository
 
----
+```bash
+git clone https://github.com/MohammedAnwarMostafa/ECommerce.git
+```
 
-## Getting Started
+### 2. Open the Solution
 
-Setup and execution instructions will be added as the implementation progresses.
+Open:
 
-The final documentation will include:
+```text
+ECommerce.slnx
+```
 
-- Prerequisites.
-- Environment configuration.
-- Database setup.
-- Migration instructions.
-- Application startup.
-- API usage examples.
-- Testing instructions.
+### 3. Configure the Database
+
+Configure the SQL Server connection string in the application's configuration.
+
+**Important:** Do not commit database passwords, JWT signing keys, or other sensitive configuration values to the repository.
+
+### 4. Apply Database Migrations
+
+Use Entity Framework Core migrations to create or update the database.
+
+### 5. Run the Application
+
+Set `ECommerce.PL` as the startup project and run the application.
+
+### 6. Explore the API
+
+Open the Swagger interface to explore and test the available API endpoints.
 
 ---
 
-## Future Improvements
+## 🔮 Future Improvements
 
-Potential future enhancements include:
+Potential extensions for future versions:
 
 - Online payment gateway integration.
 - Email notifications.
-- Order tracking.
-- Advanced product filtering.
+- Advanced order tracking.
+- Product reviews and ratings.
+- Advanced search and filtering.
 - Caching.
-- More comprehensive monitoring.
 - Advanced reporting and analytics.
 
 ---
 
-## Author
+## 👨‍💻 Author
 
 **Mohammed Anwar**
 
-Backend Developer | ASP.NET Core | C# | SQL Server
+Backend Developer | C# | ASP.NET Core | SQL Server
+
+GitHub: [MohammedAnwarMostafa](https://github.com/MohammedAnwarMostafa)
+
+---
+
+## ⭐ Acknowledgment
+
+This project represents a practical application of backend development concepts, software architecture, database design, and real-world business logic.
+
+Built with a focus on continuous learning, problem-solving, and improving software engineering skills.
